@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Proyecto Cloud Computing</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <p class="badge">CloudSolutions SPA</p>
+      <h1>Gestión de tareas en AWS</h1>
+      <p>Frontend base para consumir la API Node.js y PostgreSQL.</p>
+    </header>
+
+    <section class="card">
+      <h2>Nueva tarea</h2>
+      <form id="taskForm" class="form-grid">
+        <input id="titulo" type="text" placeholder="Título" required>
+        <input id="descripcion" type="text" placeholder="Descripción">
+        <button type="submit">Guardar</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="toolbar">
+        <h2>Tareas</h2>
+        <button id="checkBtn" type="button">Recargar</button>
+      </div>
+      <div id="tasks" class="tasks"></div>
+      <pre id="result">Sin datos</pre>
+    </section>
+  </main>
+  <script src="js/main.js"></script>
+</body>
+</html>
