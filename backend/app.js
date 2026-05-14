@@ -25,6 +25,17 @@ app.get('/api/db-health', async (req, res) => {
   }
 });
 
+// Verificación de conexión a la BD al iniciar (ayuda a diagnosticar problemas de conexión)
+(async function checkDatabaseOnStart() {
+  try {
+    const client = await pool.connect();
+    console.log('Conexión a la base de datos establecida correctamente.');
+    client.release();
+  } catch (err) {
+    console.error('Error al conectar a la base de datos al iniciar:', err.message);
+  }
+})();
+
 app.listen(PORT, () => {
   console.log(`Backend escuchando en el puerto ${PORT}`);
 });
